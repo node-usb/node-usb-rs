@@ -779,18 +779,21 @@ impl UsbDevice {
         self.device_guard().is_some()
     }
 
-    #[napi(getter, ts_return_type = "USBConfiguration")]
+    #[napi(getter, ts_return_type = "USBConfiguration | null")]
     pub fn configuration(&self) -> Result<Option<UsbConfiguration>> {
         let device = match self.device_guard().as_ref() {
             Some(device) => device.clone(),
             None => self._open()?,
         };
 
-        let config = device
-            .active_configuration()
-            .map_err(|e| napi::Error::from_reason(format!("configuration error: {e}")))?;
-
-        Ok(Some(UsbConfiguration::new(&self, &device, config)?))
+        // Per the WebUSB spec, `configuration` is null when the device has no active
+        // configuration (e.g. it is unconfigured, bConfigurationValue 0) instead of throwing.
+        // This also matches Chromium, which returns null when the active configuration value
+        // has no matching descriptor.
+        match device.active_configuration() {
+            Ok(config) => Ok(Some(UsbConfiguration::new(&self, &device, config)?)),
+            Err(_) => Ok(None),
+        }
     }
 
     #[napi(getter, ts_return_type = "Array<USBConfiguration>")]
