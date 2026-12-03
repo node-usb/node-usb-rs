@@ -786,10 +786,7 @@ impl UsbDevice {
             None => self._open()?,
         };
 
-        // Per the WebUSB spec, `configuration` is null when the device has no active
-        // configuration (e.g. it is unconfigured, bConfigurationValue 0) instead of throwing.
-        // This also matches Chromium, which returns null when the active configuration value
-        // has no matching descriptor.
+        // Null when the device is unconfigured, as per WebUSB spec
         match device.active_configuration() {
             Ok(config) => Ok(Some(UsbConfiguration::new(&self, &device, config)?)),
             Err(_) => Ok(None),
