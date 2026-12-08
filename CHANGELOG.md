@@ -1,5 +1,10 @@
 # Changelog
 
+## [3.3.2] - 2026-12-08
+
+### Fixed
+Statically link Windows ARM64 CRT - [`127`](https://github.com/node-usb/node-usb-rs/pull/127) ([Rob Moran](https://github.com/thegecko))
+
 ## [3.3.1] - 2026-11-18
 
 ### Changed
