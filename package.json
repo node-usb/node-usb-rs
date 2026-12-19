@@ -57,14 +57,10 @@
     "@types/w3c-web-usb": "^1.0.14"
   },
   "devDependencies": {
-    "@napi-rs/cli": "^3.7.0",
-    "mocha": "^12.0.0",
-    "typedoc": "^0.28.19",
-    "typescript": "^6.0.3"
-  },
-  "overrides": {
-    "diff": "9.0.0",
-    "serialize-javascript": "7.0.5"
+    "@napi-rs/cli": "^3.12.0",
+    "mocha": "^12.0.3",
+    "typedoc-ts7": "^0.28.21",
+    "typescript": "^7.1.2"
   },
   "napi": {
     "binaryName": "usb",
