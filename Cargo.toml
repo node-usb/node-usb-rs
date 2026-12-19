@@ -10,8 +10,8 @@ crate-type = ["cdylib"]
 
 [dependencies]
 futures-lite = "2.6.1"
-napi = { version = "3.9.0", features = ["tokio_rt"] }
-napi-derive = "3.5.6"
+napi = { version = "3.17.0", features = ["tokio_rt"] }
+napi-derive = "3.8.0"
 nusb = "=0.2.9"
 tokio = { version = "1.52.3", features = ["rt", "time", "fs", "macros", "sync"] }
 
